@@ -325,6 +325,17 @@ section[id]{scroll-margin-top:84px}
 @media (max-width:560px){.ecg-sec .rhythms{grid-template-columns:repeat(4,minmax(0,1fr))}.ecg-sec .rhythms button{font-size:.78rem;padding:8px 2px}.ecg-read b{font-size:1rem}.fa-orient span{max-width:48%}}
 @keyframes nudge{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.fa-peel.nudge{animation:nudge .35s ease 2}
 @media (prefers-reduced-motion:reduce){.fa-peel.nudge{animation:none}.fa-svg .st,.fa-svg .skin-top,.fa-svg .veins-through{transition:none}}
+
+.fa-full{margin:0;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.fa-full[hidden]{display:none}
+.fa-full dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.fa-full dd{margin:0;font-size:.95rem;line-height:1.45}
+.fa-full div{display:grid}
+.fa-state{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;border-radius:99px;padding:3px 10px;margin-left:6px;vertical-align:middle}
+.fa-state.open{background:#E3F4EC;color:#146B45}
+.fa-state.lock{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.fa-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fa-locked li[hidden]{display:none}
 .newpill{margin-top:14px}
 .newpill a{display:inline-flex;align-items:center;gap:10px;max-width:100%;text-decoration:none;color:#f7f0de;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:6px 14px 6px 6px;font-size:.92rem;line-height:1.35;transition:background .2s}
 .newpill a:hover{background:rgba(255,255,255,.16)}
@@ -434,7 +445,7 @@ section[id]{scroll-margin-top:84px}
   <div class="prose">
     <p class="eyebrow">Try it here · anatomy simulator</p>
     <h2>Peel it layer by layer and discover what lies under the skin</h2>
-    <p>This is ClinSim's forearm, where nurses perform most of their venipunctures. Remove the skin, separate veins, arteries and nerves, and tap any structure to learn about it. Knowing what runs beneath the vein is what prevents puncturing an artery or injuring a nerve.</p>
+    <p>This is ClinSim's forearm, where nurses perform most of their venipunctures. Peel veins, muscles and arteries layer by layer, and tap a muscle or a nerve to open its full card: origin, function and why it matters in nursing. Knowing what runs beneath the vein is what prevents puncturing an artery or injuring a nerve.</p>
   </div>
   <div class="fa-grid">
     <div class="fa-stage">
@@ -455,20 +466,21 @@ section[id]{scroll-margin-top:84px}
       <div class="fa-empty" id="faEmpty">
         <p class="eyebrow">Right arm · anterior view</p>
         <h3>Tap a structure</h3>
-        <p>Start with “Remove the skin”, keep peeling layers and tap a vein, an artery or a nerve. You can also switch each layer on and off with the buttons above.</p>
+        <p>Tap a <b>muscle</b> or a <b>nerve</b> to see its full card. Veins, arteries, bones and puncture sites show a preview: their full card is in the app. Peel layers with the red button or switch them on and off with the buttons above.</p>
         <ul class="fa-stats"><li><b>8</b>regions</li><li><b>100</b>structures</li><li><b>7</b>layers</li></ul>
       </div>
       <div class="fa-info" id="faInfo" hidden>
         <span class="fa-badge" id="faBadge"></span>
         <h3 id="faName"></h3>
         <p class="fa-what"><b>What it is.</b> <span id="faWhat"></span></p>
-        <ul class="fa-locked" aria-label="Content available in the app">
+        <dl class="fa-full" id="faFull" hidden></dl>
+        <ul class="fa-locked" id="faLocked" aria-label="Content available in the app">
           <li><b>Origin, insertion and function</b><i></i><i></i></li>
           <li><b>Why it matters in nursing</b><i></i><i></i></li>
           <li><b>How to interpret it in practice</b><i></i><i></i></li>
           <li><b>Procedures and pediatric notes</b><i></i><i></i></li>
         </ul>
-        <p class="fa-more">The full card for every structure, all eight regions and the anatomy clinical cases are in ClinSim.</p>
+        <p class="fa-more" id="faMore">The full card for every structure, all eight regions and the anatomy clinical cases are in ClinSim.</p>
       </div>
       <a class="store-badge" href="https://apps.apple.com/app/id6830176842" rel="noopener" aria-label="Download ClinSim on the App Store"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="150" height="50" alt="Download ClinSim on the App Store" loading="lazy" onerror="this.parentNode.classList.add('nobadge');this.remove()"><span class="sb-fb" aria-hidden="true"><svg class="apple" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></span></a>
     </aside>
@@ -872,11 +884,11 @@ var EN=(document.documentElement.lang||'').slice(0,2)==='en'; function tr(a,b){r
   window.addEventListener('resize',function(){mon.draw(); if(st.view==='12') ECG.draw12(c12,params());});
 })();
 (function(){
-  var DATA={"region": "Antecubital fossa and forearm", "info": {"humero": {"n": "Humerus", "l": "oseo", "w": "Long bone of the arm."}, "radio": {"n": "Radius", "l": "oseo", "w": "Lateral bone of the forearm (thumb side)."}, "cubito": {"n": "Ulna", "l": "oseo", "w": "Medial bone of the forearm (little-finger side)."}, "codo": {"n": "Elbow joint", "l": "oseo", "w": "Joint between the humerus, radius, and ulna, enclosed by a capsule and ligaments."}, "biceps": {"n": "Biceps brachii muscle", "l": "muscular", "w": "Two-headed muscle on the anterior surface of the arm."}, "braquiorradial": {"n": "Brachioradialis muscle", "l": "muscular", "w": "Superficial muscle of the lateral border of the forearm."}, "pronador": {"n": "Pronator teres muscle", "l": "muscular", "w": "Oblique muscle of the proximal and medial part of the forearm."}, "flexores": {"n": "Forearm flexor muscles", "l": "muscular", "w": "Superficial group: flexor carpi radialis, palmaris longus, flexor digitorum superficialis, and flexor carpi ulnaris."}, "aponeurosis": {"n": "Bicipital aponeurosis and biceps tendon", "l": "muscular", "w": "Fibrous sheet extending from the biceps tendon to the fascia on the medial side of the forearm."}, "a_braquial": {"n": "Brachial artery", "l": "arterias", "w": "Continuation of the axillary artery."}, "a_radial": {"n": "Radial artery", "l": "arterias", "w": "Lateral branch of the brachial artery."}, "a_cubital": {"n": "Ulnar artery", "l": "arterias", "w": "Medial branch of the brachial artery; it descends deep along the medial side of the forearm."}, "v_cefalica": {"n": "Cephalic vein", "l": "venas", "w": "Superficial vein of the lateral border of the arm and forearm; it ascends to the deltopectoral groove."}, "v_basilica": {"n": "Basilic vein", "l": "venas", "w": "Superficial vein of the medial border of the upper limb; it pierces the fascia at mid-arm."}, "v_mediana_cubital": {"n": "Median cubital vein", "l": "venas", "w": "Oblique vein that connects the cephalic and basilic veins in front of the elbow, over the bicipital aponeurosis."}, "v_mediana_antebraquial": {"n": "Median antebrachial vein", "l": "venas", "w": "Superficial vein in the center of the anterior surface of the forearm."}, "n_mediano": {"n": "Median nerve", "l": "nervios", "w": "Mixed nerve of the brachial plexus."}, "n_cutaneo_lateral": {"n": "Lateral antebrachial cutaneous nerve", "l": "nervios", "w": "Terminal sensory branch of the musculocutaneous nerve; it accompanies the cephalic vein in the forearm."}, "n_cubital": {"n": "Ulnar nerve", "l": "nervios", "w": "Nerve of the brachial plexus that passes behind the medial epicondyle (“funny bone”) and descends along the medial side of the forearm."}, "sitio_puncion": {"n": "Preferred venipuncture area", "l": "sitios", "w": "Central area of the antecubital crease over the median cubital vein."}, "pulso_radial": {"n": "Radial pulse site", "l": "sitios", "w": "Palpation point of the radial artery at the wrist, over the distal radius."}}};
+  var DATA={"region": "Antecubital fossa and forearm", "info": {"humero": {"n": "Humerus", "l": "oseo", "w": "Long bone of the arm."}, "radio": {"n": "Radius", "l": "oseo", "w": "Lateral bone of the forearm (thumb side)."}, "cubito": {"n": "Ulna", "l": "oseo", "w": "Medial bone of the forearm (little-finger side)."}, "codo": {"n": "Elbow joint", "l": "oseo", "w": "Joint between the humerus, radius, and ulna, enclosed by a capsule and ligaments."}, "biceps": {"n": "Biceps brachii muscle", "l": "muscular", "w": "Two-headed muscle on the anterior surface of the arm.", "open": 1, "o": "Short head: coracoid process of the scapula. Long head: supraglenoid tubercle of the scapula.", "i": "Radial tuberosity and, through the bicipital aponeurosis, the forearm fascia.", "f": "Flexes the elbow and supinates the forearm.", "c": "Its tendon is palpable at the center of the antecubital fossa: the brachial artery and median nerve pass medial to it.", "p": "When the patient is asked to flex against resistance, the tendon becomes prominent and helps locate the brachial pulse on its medial side."}, "braquiorradial": {"n": "Brachioradialis muscle", "l": "muscular", "w": "Superficial muscle of the lateral border of the forearm.", "open": 1, "o": "Lateral supracondylar ridge of the humerus.", "i": "Styloid process of the radius.", "f": "Flexes the elbow, especially with the forearm in a neutral position.", "c": "Forms the lateral border of the antecubital fossa. The cephalic vein runs along its surface.", "p": "Next to its border, at the wrist, the radial pulse is palpated."}, "pronador": {"n": "Pronator teres muscle", "l": "muscular", "w": "Oblique muscle of the proximal and medial part of the forearm.", "open": 1, "o": "Medial epicondyle of the humerus and coronoid process of the ulna.", "i": "Lateral surface of the radius, at its middle third.", "f": "Pronates the forearm and assists in elbow flexion.", "c": "Medial border of the antecubital fossa. The median nerve passes between its two heads.", "p": "Pain or paresthesias in the thumb, index, and middle fingers after a deep puncture in this area suggest irritation of the median nerve: stop the puncture."}, "flexores": {"n": "Forearm flexor muscles", "l": "muscular", "w": "Superficial group: flexor carpi radialis, palmaris longus, flexor digitorum superficialis, and flexor carpi ulnaris.", "open": 1, "o": "Common flexor tendon at the medial epicondyle of the humerus.", "i": "Carpal bones, metacarpals, and phalanges.", "f": "Flex the wrist and fingers.", "c": "Their tendons are landmarks at the wrist: the radial artery lies lateral to the flexor carpi radialis tendon.", "p": "When the fist is clenched tightly, the tendons stand out and help locate the artery and nerve at the wrist."}, "aponeurosis": {"n": "Bicipital aponeurosis and biceps tendon", "l": "muscular", "w": "Fibrous sheet extending from the biceps tendon to the fascia on the medial side of the forearm.", "open": 1, "f": "Transmits part of the biceps force to the forearm.", "c": "Separates the superficial veins (above) from the brachial artery and median nerve (below): it is a protective “barrier” in venipuncture.", "p": "A puncture that is too deep in the medial part of the crease can pass through it and reach the artery or nerve."}, "a_braquial": {"n": "Brachial artery", "l": "arterias", "w": "Continuation of the axillary artery."}, "a_radial": {"n": "Radial artery", "l": "arterias", "w": "Lateral branch of the brachial artery."}, "a_cubital": {"n": "Ulnar artery", "l": "arterias", "w": "Medial branch of the brachial artery; it descends deep along the medial side of the forearm."}, "v_cefalica": {"n": "Cephalic vein", "l": "venas", "w": "Superficial vein of the lateral border of the arm and forearm; it ascends to the deltopectoral groove."}, "v_basilica": {"n": "Basilic vein", "l": "venas", "w": "Superficial vein of the medial border of the upper limb; it pierces the fascia at mid-arm."}, "v_mediana_cubital": {"n": "Median cubital vein", "l": "venas", "w": "Oblique vein that connects the cephalic and basilic veins in front of the elbow, over the bicipital aponeurosis."}, "v_mediana_antebraquial": {"n": "Median antebrachial vein", "l": "venas", "w": "Superficial vein in the center of the anterior surface of the forearm."}, "n_mediano": {"n": "Median nerve", "l": "nervios", "w": "Mixed nerve of the brachial plexus. It descends medial to the brachial artery, crosses the antecubital fossa beneath the bicipital aponeurosis, and reaches the wrist through the carpal tunnel.", "open": 1, "f": "Innervates most of the forearm flexors and the thenar eminence muscles, and provides sensation to the palm of the thumb, index, middle, and half of the ring finger.", "c": "It can be injured by deep punctures on the medial side of the crease or at the wrist.", "p": "An electric pain that radiates to the fingers during puncture indicates contact with a nerve: withdraw the needle immediately, do not persist at that site, and document the event."}, "n_cutaneo_lateral": {"n": "Lateral antebrachial cutaneous nerve", "l": "nervios", "w": "Terminal sensory branch of the musculocutaneous nerve; it accompanies the cephalic vein in the forearm.", "open": 1, "f": "Sensation of the skin on the lateral side of the forearm.", "c": "It is the nerve most frequently injured in lateral venipuncture of the crease.", "p": "Persistent burning or numbness at the lateral border of the forearm after a puncture should be documented and reported."}, "n_cubital": {"n": "Ulnar nerve", "l": "nervios", "w": "Nerve of the brachial plexus that passes behind the medial epicondyle (“funny bone”) and descends along the medial side of the forearm.", "open": 1, "f": "Innervates the intrinsic muscles of the hand and provides sensation to the little finger and half of the ring finger.", "c": "Vulnerable to prolonged compression when the elbow is resting on a surface (patients in bed or in surgery).", "p": "Tingling in the little finger with the elbow resting suggests compression: pad it and change the position."}, "sitio_puncion": {"n": "Preferred venipuncture area", "l": "sitios", "w": "Central area of the antecubital crease over the median cubital vein."}, "pulso_radial": {"n": "Radial pulse site", "l": "sitios", "w": "Palpation point of the radial artery at the wrist, over the distal radius."}}};
   var NAMES=EN?{oseo:'Bone',muscular:'Muscle',arterias:'Artery',venas:'Vein',nervios:'Nerve',sitios:'Procedure site'}:{oseo:'Hueso',muscular:'Músculo',arterias:'Arteria',venas:'Vena',nervios:'Nervio',sitios:'Sitio de procedimiento'};
   var COLORS={oseo:'#9C8A5E',muscular:'#BF423D',arterias:'#D6263D',venas:'#2E5ED1',nervios:'#B8900F',sitios:'#14824F'};
   var PEEL=['piel','venas','muscular','arterias','nervios','oseo'];
-  var svg=document.querySelector('#faCanvas svg'), on={piel:true,venas:true,muscular:true,arterias:true,nervios:true,oseo:true,sitios:true}, sel=null;
+  var svg=document.querySelector('#faCanvas svg'), on={piel:false,venas:true,muscular:true,arterias:true,nervios:true,oseo:true,sitios:true}, sel=null;
   function apply(){
     svg.classList.toggle('skin-off',!on.piel);
     svg.querySelectorAll('.st').forEach(function(g){
@@ -897,6 +909,21 @@ var EN=(document.documentElement.lang||'').slice(0,2)==='en'; function tr(a,b){r
     var d=DATA.info[id], badge=document.getElementById('faBadge');
     badge.textContent=NAMES[d.l]; badge.style.background=COLORS[d.l];
     document.getElementById('faName').textContent=d.n; document.getElementById('faWhat').textContent=d.w;
+    var st=document.getElementById('faState'); if(!st){st=document.createElement('span');st.id='faState';badge.insertAdjacentElement('afterend',st);}
+    st.className='fa-state '+(d.open?'open':'lock');
+    st.textContent=d.open?tr('Ficha abierta en la vista previa','Full card in the preview'):tr('Ficha completa en ClinSim','Full card in ClinSim');
+    var full=document.getElementById('faFull'), locked=document.getElementById('faLocked'), more=document.getElementById('faMore');
+    full.innerHTML='';
+    if(d.open){
+      var rows=[['o',tr('Origen','Origin')],['i',tr('Inserción','Insertion')],['f',tr('Función','Function')],['c',tr('Para qué sirve en enfermería','Why it matters in nursing')],['p',tr('Cómo se interpreta en la práctica','How to interpret it in practice')]];
+      rows.forEach(function(r){ if(!d[r[0]]) return; var div=document.createElement('div'), dt=document.createElement('dt'), dd=document.createElement('dd'); dt.textContent=r[1]; dd.textContent=d[r[0]]; div.appendChild(dt); div.appendChild(dd); full.appendChild(div); });
+      locked.querySelectorAll('li').forEach(function(li,i){li.hidden=i<3;});
+      more.textContent=tr('En la app: procedimientos, versión pediátrica, las ocho regiones y los casos clínicos de anatomía.','In the app: procedures, pediatric notes, all eight regions and the anatomy clinical cases.');
+    } else {
+      locked.querySelectorAll('li').forEach(function(li){li.hidden=false;});
+      more.textContent=tr('Las fichas de venas, arterias, huesos y sitios de punción, las ocho regiones y los casos clínicos de anatomía están en ClinSim. Aquí puedes abrir gratis los músculos y los nervios.','Vein, artery, bone and puncture-site cards, all eight regions and the anatomy clinical cases are in ClinSim. Here you can open the muscles and nerves for free.');
+    }
+    full.hidden=!d.open;
     if(window.innerWidth<900){var card=document.getElementById('faCard'),r=card.getBoundingClientRect(); if(r.top>window.innerHeight*0.75) card.scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'nearest'});}
   }
   function reduceMotion(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
@@ -905,10 +932,7 @@ var EN=(document.documentElement.lang||'').slice(0,2)==='en'; function tr(a,b){r
     g.addEventListener('click',pick);
     g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e);}});
   });
-  svg.querySelector('.skin-top').addEventListener('click',function(){
-    document.getElementById('faEmpty').hidden=false; document.getElementById('faInfo').hidden=true;
-    var p=document.getElementById('faPeel'); p.classList.remove('nudge'); void p.offsetWidth; p.classList.add('nudge');
-  });
+  svg.querySelector('.skin-top').addEventListener('click',function(){ on.piel=false; apply(); });
   svg.addEventListener('click',function(e){if(e.target===svg||e.target.tagName==='rect')select(null);});
   document.querySelectorAll('.fa-layers button').forEach(function(b){b.addEventListener('click',function(){on[b.dataset.layer]=!on[b.dataset.layer];apply();});});
   document.getElementById('faPeel').addEventListener('click',function(){var next=PEEL.filter(function(l){return on[l];})[0]; if(next){on[next]=false;apply();}});

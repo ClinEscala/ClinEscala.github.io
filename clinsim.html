@@ -325,6 +325,17 @@ section[id]{scroll-margin-top:84px}
 @media (max-width:560px){.ecg-sec .rhythms{grid-template-columns:repeat(4,minmax(0,1fr))}.ecg-sec .rhythms button{font-size:.78rem;padding:8px 2px}.ecg-read b{font-size:1rem}.fa-orient span{max-width:48%}}
 @keyframes nudge{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.fa-peel.nudge{animation:nudge .35s ease 2}
 @media (prefers-reduced-motion:reduce){.fa-peel.nudge{animation:none}.fa-svg .st,.fa-svg .skin-top,.fa-svg .veins-through{transition:none}}
+
+.fa-full{margin:0;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.fa-full[hidden]{display:none}
+.fa-full dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.fa-full dd{margin:0;font-size:.95rem;line-height:1.45}
+.fa-full div{display:grid}
+.fa-state{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;border-radius:99px;padding:3px 10px;margin-left:6px;vertical-align:middle}
+.fa-state.open{background:#E3F4EC;color:#146B45}
+.fa-state.lock{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.fa-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fa-locked li[hidden]{display:none}
 .newpill{margin-top:14px}
 .newpill a{display:inline-flex;align-items:center;gap:10px;max-width:100%;text-decoration:none;color:#f7f0de;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:6px 14px 6px 6px;font-size:.92rem;line-height:1.35;transition:background .2s}
 .newpill a:hover{background:rgba(255,255,255,.16)}
@@ -434,7 +445,7 @@ section[id]{scroll-margin-top:84px}
   <div class="prose">
     <p class="eyebrow">Pruébalo aquí · simulador anatómico</p>
     <h2>Saca capa por capa y descubre qué hay bajo la piel</h2>
-    <p>Este es el antebrazo de ClinSim, la zona donde enfermería hace la mayoría de sus punciones. Quita la piel, separa venas, arterias y nervios, y toca cualquier estructura para conocerla. Entender qué pasa por debajo de la vena es lo que evita puncionar una arteria o lesionar un nervio.</p>
+    <p>Este es el antebrazo de ClinSim, la zona donde enfermería hace la mayoría de sus punciones. Saca venas, músculos y arterias capa por capa, y toca un músculo o un nervio para abrir su ficha completa: origen, función y lo que importa en enfermería. Entender qué pasa por debajo de la vena es lo que evita puncionar una arteria o lesionar un nervio.</p>
   </div>
   <div class="fa-grid">
     <div class="fa-stage">
@@ -455,20 +466,21 @@ section[id]{scroll-margin-top:84px}
       <div class="fa-empty" id="faEmpty">
         <p class="eyebrow">Brazo derecho · cara anterior</p>
         <h3>Toca una estructura</h3>
-        <p>Empieza con «Quitar la piel», sigue sacando capas y toca una vena, una arteria o un nervio. También puedes encender y apagar cada capa desde los botones de arriba.</p>
+        <p>Toca un <b>músculo</b> o un <b>nervio</b> para ver su ficha completa. Venas, arterias, huesos y sitios de punción muestran un adelanto: su ficha está en la app. Saca capas con el botón rojo o enciéndelas y apágalas desde los botones de arriba.</p>
         <ul class="fa-stats"><li><b>8</b>regiones</li><li><b>100</b>estructuras</li><li><b>7</b>capas</li></ul>
       </div>
       <div class="fa-info" id="faInfo" hidden>
         <span class="fa-badge" id="faBadge"></span>
         <h3 id="faName"></h3>
         <p class="fa-what"><b>Qué es.</b> <span id="faWhat"></span></p>
-        <ul class="fa-locked" aria-label="Contenido disponible en la app">
+        <dl class="fa-full" id="faFull" hidden></dl>
+        <ul class="fa-locked" id="faLocked" aria-label="Contenido disponible en la app">
           <li><b>Origen, inserción y función</b><i></i><i></i></li>
           <li><b>Para qué sirve en enfermería</b><i></i><i></i></li>
           <li><b>Cómo se interpreta en la práctica</b><i></i><i></i></li>
           <li><b>Procedimientos y versión pediátrica</b><i></i><i></i></li>
         </ul>
-        <p class="fa-more">La ficha completa de cada estructura, las ocho regiones y los casos clínicos de anatomía están en ClinSim.</p>
+        <p class="fa-more" id="faMore">La ficha completa de cada estructura, las ocho regiones y los casos clínicos de anatomía están en ClinSim.</p>
       </div>
       <a class="store-badge" href="https://apps.apple.com/app/id6830176842" rel="noopener" aria-label="Descargar ClinSim en el App Store"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/es-mx?size=250x83" width="150" height="50" alt="Descargar ClinSim en el App Store" loading="lazy" onerror="this.parentNode.classList.add('nobadge');this.remove()"><span class="sb-fb" aria-hidden="true"><svg class="apple" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Descárgalo en el</small><b>App Store</b></span></span></a>
     </aside>
@@ -872,11 +884,11 @@ var EN=(document.documentElement.lang||'').slice(0,2)==='en'; function tr(a,b){r
   window.addEventListener('resize',function(){mon.draw(); if(st.view==='12') ECG.draw12(c12,params());});
 })();
 (function(){
-  var DATA={"region": "Fosa antecubital y antebrazo", "info": {"humero": {"n": "Húmero", "l": "oseo", "w": "Hueso largo del brazo."}, "radio": {"n": "Radio", "l": "oseo", "w": "Hueso lateral del antebrazo (lado del pulgar)."}, "cubito": {"n": "Cúbito (ulna)", "l": "oseo", "w": "Hueso medial del antebrazo (lado del meñique)."}, "codo": {"n": "Articulación del codo", "l": "oseo", "w": "Articulación entre el húmero, el radio y el cúbito, envuelta por una cápsula y ligamentos."}, "biceps": {"n": "Músculo bíceps braquial", "l": "muscular", "w": "Músculo de dos cabezas en la cara anterior del brazo."}, "braquiorradial": {"n": "Músculo braquiorradial", "l": "muscular", "w": "Músculo superficial del borde lateral del antebrazo."}, "pronador": {"n": "Músculo pronador redondo", "l": "muscular", "w": "Músculo oblicuo de la parte proximal y medial del antebrazo."}, "flexores": {"n": "Músculos flexores del antebrazo", "l": "muscular", "w": "Grupo superficial: flexor radial del carpo, palmar largo, flexor superficial de los dedos y flexor cubital del carpo."}, "aponeurosis": {"n": "Aponeurosis bicipital y tendón del bíceps", "l": "muscular", "w": "Lámina fibrosa que se extiende desde el tendón del bíceps hacia la fascia del lado medial del antebrazo."}, "a_braquial": {"n": "Arteria braquial", "l": "arterias", "w": "Continuación de la arteria axilar."}, "a_radial": {"n": "Arteria radial", "l": "arterias", "w": "Rama lateral de la arteria braquial."}, "a_cubital": {"n": "Arteria cubital (ulnar)", "l": "arterias", "w": "Rama medial de la arteria braquial; desciende profunda por el lado medial del antebrazo."}, "v_cefalica": {"n": "Vena cefálica", "l": "venas", "w": "Vena superficial del borde lateral del brazo y antebrazo; asciende hasta el surco deltopectoral."}, "v_basilica": {"n": "Vena basílica", "l": "venas", "w": "Vena superficial del borde medial del miembro superior; perfora la fascia en la mitad del brazo."}, "v_mediana_cubital": {"n": "Vena mediana cubital", "l": "venas", "w": "Vena oblicua que une la cefálica con la basílica por delante del codo, sobre la aponeurosis bicipital."}, "v_mediana_antebraquial": {"n": "Vena mediana antebraquial", "l": "venas", "w": "Vena superficial del centro de la cara anterior del antebrazo."}, "n_mediano": {"n": "Nervio mediano", "l": "nervios", "w": "Nervio mixto del plexo braquial."}, "n_cutaneo_lateral": {"n": "Nervio cutáneo antebraquial lateral", "l": "nervios", "w": "Rama sensitiva terminal del nervio musculocutáneo; acompaña a la vena cefálica en el antebrazo."}, "n_cubital": {"n": "Nervio cubital (ulnar)", "l": "nervios", "w": "Nervio del plexo braquial que pasa por detrás del epicóndilo medial («hueso de la risa») y desciende por el lado medial del antebrazo."}, "sitio_puncion": {"n": "Zona de punción venosa preferida", "l": "sitios", "w": "Zona central del pliegue del codo sobre la vena mediana cubital."}, "pulso_radial": {"n": "Sitio del pulso radial", "l": "sitios", "w": "Punto de palpación de la arteria radial en la muñeca, sobre el radio distal."}}};
+  var DATA={"region": "Fosa antecubital y antebrazo", "info": {"humero": {"n": "Húmero", "l": "oseo", "w": "Hueso largo del brazo."}, "radio": {"n": "Radio", "l": "oseo", "w": "Hueso lateral del antebrazo (lado del pulgar)."}, "cubito": {"n": "Cúbito (ulna)", "l": "oseo", "w": "Hueso medial del antebrazo (lado del meñique)."}, "codo": {"n": "Articulación del codo", "l": "oseo", "w": "Articulación entre el húmero, el radio y el cúbito, envuelta por una cápsula y ligamentos."}, "biceps": {"n": "Músculo bíceps braquial", "l": "muscular", "w": "Músculo de dos cabezas en la cara anterior del brazo.", "open": 1, "o": "Cabeza corta: apófisis coracoides de la escápula. Cabeza larga: tubérculo supraglenoideo de la escápula.", "i": "Tuberosidad del radio y, mediante la aponeurosis bicipital, fascia del antebrazo.", "f": "Flexiona el codo y supina el antebrazo.", "c": "Su tendón se palpa en el centro de la fosa antecubital: la arteria braquial y el nervio mediano pasan medial a él.", "p": "Al pedir al paciente que flexione contra resistencia, el tendón se hace prominente y ayuda a ubicar el pulso braquial a su lado medial."}, "braquiorradial": {"n": "Músculo braquiorradial", "l": "muscular", "w": "Músculo superficial del borde lateral del antebrazo.", "open": 1, "o": "Cresta supracondílea lateral del húmero.", "i": "Apófisis estiloides del radio.", "f": "Flexiona el codo, sobre todo con el antebrazo en posición neutra.", "c": "Forma el límite lateral de la fosa antecubital. La vena cefálica discurre por su superficie.", "p": "Junto a su borde, en la muñeca, se palpa el pulso radial."}, "pronador": {"n": "Músculo pronador redondo", "l": "muscular", "w": "Músculo oblicuo de la parte proximal y medial del antebrazo.", "open": 1, "o": "Epicóndilo medial del húmero y apófisis coronoides del cúbito.", "i": "Cara lateral del radio, en su tercio medio.", "f": "Prona el antebrazo y colabora en la flexión del codo.", "c": "Límite medial de la fosa antecubital. El nervio mediano pasa entre sus dos cabezas.", "p": "Dolor o parestesias en el pulgar, índice y medio tras una punción profunda en esta zona sugieren irritación del nervio mediano: detén la punción."}, "flexores": {"n": "Músculos flexores del antebrazo", "l": "muscular", "w": "Grupo superficial: flexor radial del carpo, palmar largo, flexor superficial de los dedos y flexor cubital del carpo.", "open": 1, "o": "Tendón flexor común en el epicóndilo medial del húmero.", "i": "Huesos del carpo, metacarpianos y falanges.", "f": "Flexionan la muñeca y los dedos.", "c": "Sus tendones son referencias en la muñeca: la arteria radial queda lateral al tendón del flexor radial del carpo.", "p": "Al cerrar el puño con fuerza los tendones se marcan y ayudan a ubicar la arteria y el nervio en la muñeca."}, "aponeurosis": {"n": "Aponeurosis bicipital y tendón del bíceps", "l": "muscular", "w": "Lámina fibrosa que se extiende desde el tendón del bíceps hacia la fascia del lado medial del antebrazo.", "open": 1, "f": "Transmite parte de la fuerza del bíceps al antebrazo.", "c": "Separa las venas superficiales (por encima) de la arteria braquial y el nervio mediano (por debajo): es una «barrera» protectora en la punción venosa.", "p": "Una punción demasiado profunda en la zona medial del pliegue puede atravesarla y alcanzar la arteria o el nervio."}, "a_braquial": {"n": "Arteria braquial", "l": "arterias", "w": "Continuación de la arteria axilar."}, "a_radial": {"n": "Arteria radial", "l": "arterias", "w": "Rama lateral de la arteria braquial."}, "a_cubital": {"n": "Arteria cubital (ulnar)", "l": "arterias", "w": "Rama medial de la arteria braquial; desciende profunda por el lado medial del antebrazo."}, "v_cefalica": {"n": "Vena cefálica", "l": "venas", "w": "Vena superficial del borde lateral del brazo y antebrazo; asciende hasta el surco deltopectoral."}, "v_basilica": {"n": "Vena basílica", "l": "venas", "w": "Vena superficial del borde medial del miembro superior; perfora la fascia en la mitad del brazo."}, "v_mediana_cubital": {"n": "Vena mediana cubital", "l": "venas", "w": "Vena oblicua que une la cefálica con la basílica por delante del codo, sobre la aponeurosis bicipital."}, "v_mediana_antebraquial": {"n": "Vena mediana antebraquial", "l": "venas", "w": "Vena superficial del centro de la cara anterior del antebrazo."}, "n_mediano": {"n": "Nervio mediano", "l": "nervios", "w": "Nervio mixto del plexo braquial. Desciende medial a la arteria braquial, cruza la fosa antecubital por debajo de la aponeurosis bicipital y llega a la muñeca por el túnel carpiano.", "open": 1, "f": "Inerva la mayoría de los flexores del antebrazo, los músculos de la eminencia tenar y la sensibilidad de la palma del pulgar, índice, medio y mitad del anular.", "c": "Puede lesionarse con punciones profundas en el lado medial del pliegue o en la muñeca.", "p": "Un dolor eléctrico que irradia a los dedos durante la punción indica contacto con un nervio: retira la aguja de inmediato, no insistas en ese sitio y registra el evento."}, "n_cutaneo_lateral": {"n": "Nervio cutáneo antebraquial lateral", "l": "nervios", "w": "Rama sensitiva terminal del nervio musculocutáneo; acompaña a la vena cefálica en el antebrazo.", "open": 1, "f": "Sensibilidad de la piel de la cara lateral del antebrazo.", "c": "Es el nervio que se lesiona con más frecuencia en la venopunción lateral del pliegue.", "p": "Ardor o adormecimiento persistente en el borde lateral del antebrazo tras una punción debe registrarse y comunicarse."}, "n_cubital": {"n": "Nervio cubital (ulnar)", "l": "nervios", "w": "Nervio del plexo braquial que pasa por detrás del epicóndilo medial («hueso de la risa») y desciende por el lado medial del antebrazo.", "open": 1, "f": "Inerva músculos intrínsecos de la mano y la sensibilidad del meñique y mitad del anular.", "c": "Vulnerable a la compresión prolongada del codo apoyado (pacientes en cama o en cirugía).", "p": "Hormigueo del meñique con el codo apoyado sugiere compresión: acolcha y cambia la posición."}, "sitio_puncion": {"n": "Zona de punción venosa preferida", "l": "sitios", "w": "Zona central del pliegue del codo sobre la vena mediana cubital."}, "pulso_radial": {"n": "Sitio del pulso radial", "l": "sitios", "w": "Punto de palpación de la arteria radial en la muñeca, sobre el radio distal."}}};
   var NAMES=EN?{oseo:'Bone',muscular:'Muscle',arterias:'Artery',venas:'Vein',nervios:'Nerve',sitios:'Procedure site'}:{oseo:'Hueso',muscular:'Músculo',arterias:'Arteria',venas:'Vena',nervios:'Nervio',sitios:'Sitio de procedimiento'};
   var COLORS={oseo:'#9C8A5E',muscular:'#BF423D',arterias:'#D6263D',venas:'#2E5ED1',nervios:'#B8900F',sitios:'#14824F'};
   var PEEL=['piel','venas','muscular','arterias','nervios','oseo'];
-  var svg=document.querySelector('#faCanvas svg'), on={piel:true,venas:true,muscular:true,arterias:true,nervios:true,oseo:true,sitios:true}, sel=null;
+  var svg=document.querySelector('#faCanvas svg'), on={piel:false,venas:true,muscular:true,arterias:true,nervios:true,oseo:true,sitios:true}, sel=null;
   function apply(){
     svg.classList.toggle('skin-off',!on.piel);
     svg.querySelectorAll('.st').forEach(function(g){
@@ -897,6 +909,21 @@ var EN=(document.documentElement.lang||'').slice(0,2)==='en'; function tr(a,b){r
     var d=DATA.info[id], badge=document.getElementById('faBadge');
     badge.textContent=NAMES[d.l]; badge.style.background=COLORS[d.l];
     document.getElementById('faName').textContent=d.n; document.getElementById('faWhat').textContent=d.w;
+    var st=document.getElementById('faState'); if(!st){st=document.createElement('span');st.id='faState';badge.insertAdjacentElement('afterend',st);}
+    st.className='fa-state '+(d.open?'open':'lock');
+    st.textContent=d.open?tr('Ficha abierta en la vista previa','Full card in the preview'):tr('Ficha completa en ClinSim','Full card in ClinSim');
+    var full=document.getElementById('faFull'), locked=document.getElementById('faLocked'), more=document.getElementById('faMore');
+    full.innerHTML='';
+    if(d.open){
+      var rows=[['o',tr('Origen','Origin')],['i',tr('Inserción','Insertion')],['f',tr('Función','Function')],['c',tr('Para qué sirve en enfermería','Why it matters in nursing')],['p',tr('Cómo se interpreta en la práctica','How to interpret it in practice')]];
+      rows.forEach(function(r){ if(!d[r[0]]) return; var div=document.createElement('div'), dt=document.createElement('dt'), dd=document.createElement('dd'); dt.textContent=r[1]; dd.textContent=d[r[0]]; div.appendChild(dt); div.appendChild(dd); full.appendChild(div); });
+      locked.querySelectorAll('li').forEach(function(li,i){li.hidden=i<3;});
+      more.textContent=tr('En la app: procedimientos, versión pediátrica, las ocho regiones y los casos clínicos de anatomía.','In the app: procedures, pediatric notes, all eight regions and the anatomy clinical cases.');
+    } else {
+      locked.querySelectorAll('li').forEach(function(li){li.hidden=false;});
+      more.textContent=tr('Las fichas de venas, arterias, huesos y sitios de punción, las ocho regiones y los casos clínicos de anatomía están en ClinSim. Aquí puedes abrir gratis los músculos y los nervios.','Vein, artery, bone and puncture-site cards, all eight regions and the anatomy clinical cases are in ClinSim. Here you can open the muscles and nerves for free.');
+    }
+    full.hidden=!d.open;
     if(window.innerWidth<900){var card=document.getElementById('faCard'),r=card.getBoundingClientRect(); if(r.top>window.innerHeight*0.75) card.scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'nearest'});}
   }
   function reduceMotion(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
@@ -905,10 +932,7 @@ var EN=(document.documentElement.lang||'').slice(0,2)==='en'; function tr(a,b){r
     g.addEventListener('click',pick);
     g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e);}});
   });
-  svg.querySelector('.skin-top').addEventListener('click',function(){
-    document.getElementById('faEmpty').hidden=false; document.getElementById('faInfo').hidden=true;
-    var p=document.getElementById('faPeel'); p.classList.remove('nudge'); void p.offsetWidth; p.classList.add('nudge');
-  });
+  svg.querySelector('.skin-top').addEventListener('click',function(){ on.piel=false; apply(); });
   svg.addEventListener('click',function(e){if(e.target===svg||e.target.tagName==='rect')select(null);});
   document.querySelectorAll('.fa-layers button').forEach(function(b){b.addEventListener('click',function(){on[b.dataset.layer]=!on[b.dataset.layer];apply();});});
   document.getElementById('faPeel').addEventListener('click',function(){var next=PEEL.filter(function(l){return on[l];})[0]; if(next){on[next]=false;apply();}});
